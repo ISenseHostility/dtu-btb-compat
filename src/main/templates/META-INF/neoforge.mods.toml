@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''
+Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together.
+
+Both mods @Redirect the same isQteActive() call in FAUNA Engine's flight code, and only one redirect can own a call, so the game crashes at startup. This mod takes the redirect off Beyond the Bond's handler and adds the same check back as a @ModifyExpressionValue, which chains with Draggle-Tail Utils' redirect. Both mods' flight behaviour then works.
+
+It does nothing unless both mods are installed and both still redirect that call.
+'''
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

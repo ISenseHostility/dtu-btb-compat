@@ -1,0 +1,74 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "dtu-btb-compat-neoforge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    // The two mods this patches, and the mods they build on, straight from CurseForge.
+    exclusiveContent {
+        forRepository { maven { url = 'https://www.cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.bawnorton.com/releases' } }
+        filter { includeGroup 'com.github.bawnorton.mixinsquared' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    // Compiled against, never shipped. Project id - file id on CurseForge.
+    compileOnly 'curse.maven:beyond-the-bond-1831857:9953783'   // Beyond the Bond 0.1.4
+    compileOnly 'curse.maven:book-of-dragons-1413424:9692290'   // Book of Dragons 1.4.2
+    compileOnly 'curse.maven:fauna-engine-1766276:9692240'      // FAUNA Engine 1.3
+
+    // MixinSquared lets this mod take the @Redirect off Beyond the Bond's handler. It is MIT
+    // licensed and ships inside this jar (jar-in-jar), so players do not install it themselves.
+    compileOnly "com.github.bawnorton.mixinsquared:mixinsquared-common:${mixinsquared_version}"
+    jarJar "com.github.bawnorton.mixinsquared:mixinsquared-neoforge:${mixinsquared_version}"
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version: minecraft_version,
+            neo_version      : neo_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_license      : mod_license,
+            mod_version      : mod_version,
+            mod_authors      : mod_authors,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.named('jar') {
+    var licenseName = "LICENSE_${mod_id}"
+    from('LICENSE') { rename { licenseName } }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
