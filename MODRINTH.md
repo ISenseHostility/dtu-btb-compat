@@ -57,10 +57,10 @@ while the repository is public. If they do not show, upload the files from
 ![DTU x BtB Compat](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/banner.png)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50">
-  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50">
-  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/side.png" alt="Install on client and server" height="50">
-  <a href="https://github.com/ISenseHostility/dtu-btb-compat"><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/github.png" alt="Source on GitHub" height="50"></a>
+  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/minecraft.png" alt="Minecraft 1.21.1" width="154" height="50">
+  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/neoforge.png" alt="NeoForge 21.1.x" width="146" height="50">
+  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/side.png" alt="Install on client and server" width="250" height="50">
+  <a href="https://github.com/ISenseHostility/dtu-btb-compat"><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/github.png" alt="Source on GitHub" width="158" height="50"></a>
 </p>
 
 **Lets [Draggle-Tail Utils](https://modrinth.com/mod/draggle-tail-utils) and [Book of Dragons: Beyond the Bond](https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond) run together.**
