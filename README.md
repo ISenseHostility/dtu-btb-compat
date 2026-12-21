@@ -23,6 +23,7 @@
   <a href="#installing">Install</a> ·
   <a href="#the-fix">How it works</a> ·
   <a href="#building">Build</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/ISenseHostility/dtu-btb-compat/issues">Report a problem</a>
 </p>
 
@@ -115,7 +116,7 @@ When Beyond the Bond or Draggle-Tail Utils updates:
 
 1. Start the game or a server with both, and look for `DTU x BtB Compat` in the log.
 2. If it reports that the two no longer conflict, the compat mod is not needed any more.
-3. If it reports that Beyond the Bond's redirect is not the one it knows, compare the new `btb$keepFlying` handler (in `RiderMixin`) with `KNOWN_BTB_HANDLER` in [`ConflictCheck.java`](src/main/java/dev/dragonsedge/dtubtbcompat/ConflictCheck.java). Then update the list and the check in [`TravelTimedMixin.java`](src/main/java/dev/dragonsedge/dtubtbcompat/mixin/TravelTimedMixin.java) so they match, and bump `mod_version` in `gradle.properties`.
+3. If it reports that Beyond the Bond's redirect is not the one it knows, compare the new `btb$keepFlying` handler (in `RiderMixin`) with `KNOWN_BTB_HANDLER` in [`ConflictCheck.java`](src/main/java/dev/dragonsedge/dtubtbcompat/ConflictCheck.java). Then update the list and the check in [`TravelTimedMixin.java`](src/main/java/dev/dragonsedge/dtubtbcompat/mixin/TravelTimedMixin.java) so they match, bump `mod_version` in `gradle.properties`, and add the version to [`CHANGELOG.md`](CHANGELOG.md).
 
 <a name="licence"></a>
 <img src="branding/headers/credits.png" alt="Licence and Credits" width="100%">
