@@ -1,10 +1,37 @@
-# Draggle-Tail Utils x Beyond the Bond Compat
+<p align="center">
+  <img src="branding/banner.png" alt="DTU x BtB Compat: Draggle-Tail Utils and Beyond the Bond, flying together without a crash" width="100%">
+</p>
 
-A small NeoForge 1.21.1 mod that lets [Draggle-Tail Utils](https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils) and [Book of Dragons: Beyond the Bond](https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond) run together. Without it, the game crashes at startup when both are installed.
+<p align="center">
+  <a href="https://www.minecraft.net"><img src="branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50"></a>
+  <a href="https://neoforged.net"><img src="branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.0.0" height="50"></a>
+  <a href="#installing"><img src="branding/badges/side.png" alt="Install on client and server" height="50"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat"><img src="branding/badges/curseforge.png" alt="Get it on CurseForge" height="50"></a>
+  <a href="https://modrinth.com/mod/dtu-btb-compat"><img src="branding/badges/modrinth.png" alt="Get it on Modrinth" height="50"></a>
+  <a href="LICENSE"><img src="branding/badges/licence.png" alt="MIT licence" height="50"></a>
+</p>
+
+<p align="center">
+  A small NeoForge 1.21.1 mod that lets <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils">Draggle-Tail Utils</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond">Book of Dragons: Beyond the Bond</a> run together.<br>
+  Without it, the game crashes at startup when both are installed.
+</p>
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><b>Download</b></a> ·
+  <a href="https://modrinth.com/mod/dtu-btb-compat">Modrinth</a> ·
+  <a href="#installing">Install</a> ·
+  <a href="#the-fix">How it works</a> ·
+  <a href="#building">Build</a> ·
+  <a href="https://github.com/ISenseHostility/dtu-btb-compat/issues">Report a problem</a>
+</p>
+
+<br>
 
 Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack, but it works in any pack with both mods.
 
-## The problem
+<a name="the-crash"></a>
+<img src="branding/headers/crash.png" alt="The Crash" width="100%">
 
 Both mods change the same line of FAUNA Engine's flight code: the `isQteActive()` call in `FaunaBase.travelTimed`. Both use a mixin `@Redirect`, and only one `@Redirect` can own a call. The second one fails, and because both mods mark their mixins as required, the game stops:
 
@@ -20,7 +47,8 @@ The two changes do not actually disagree. Both only switch the QTE off in a situ
 | Draggle-Tail Utils | while the dragon is caught in a net with a rider |
 | Beyond the Bond | while its own flight QTE runs |
 
-## What this mod does
+<a name="the-fix"></a>
+<img src="branding/headers/fix.png" alt="The Fix" width="100%">
 
 1. Before Mixin applies anything, it reads both mods' mixins from their jars and checks that both still `@Redirect` that call.
 2. It removes the `@Redirect` annotation from Beyond the Bond's handler, using [MixinSquared](https://github.com/Bawnorton/MixinSquared). Nothing else in Beyond the Bond changes, including the other two injections in the same mixin class.
@@ -36,11 +64,12 @@ It does nothing, and logs why, when:
 
 - only one of the two mods is installed;
 - either mod stops redirecting that call, for example after fixing the conflict on its side. This mod can then be removed;
-- Beyond the Bond's handler is no longer the one it knows (see [Updating](#updating)). Rather than guess, it leaves the handler alone and logs an error asking for a newer version of this mod.
+- Beyond the Bond's handler is no longer the one it knows (see [When the mods update](#updating)). Rather than guess, it leaves the handler alone and logs an error asking for a newer version of this mod.
 
 Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracker](https://github.com/ISenseHostility/dtu-btb-compat/issues).
 
-## Tested with
+<a name="tested-with"></a>
+<img src="branding/headers/tested.png" alt="Tested With" width="100%">
 
 - Minecraft 1.21.1, NeoForge 21.1.268
 - Beyond the Bond 0.1.4
@@ -49,18 +78,21 @@ Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracke
 
 Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack. The mixin output was checked to confirm that `travelTimed` calls Draggle-Tail Utils' redirect and then this mod's check.
 
-## Other Minecraft versions
+<a name="other-minecraft-versions"></a>
+<img src="branding/headers/versions.png" alt="Other Minecraft Versions" width="100%">
 
 Only Minecraft 1.21.1 on NeoForge needs this mod.
 
 - **1.20.1 (Forge):** both mods have 1.20.1 versions, and they already work together there. On 1.20.1, Beyond the Bond does not redirect the call. It changes the value `isQteActive()` returns while `travelTimed` runs, and that chains with Draggle-Tail Utils' redirect. Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on Forge 47.4.32: the server starts, and both mods' changes are in `FaunaBase`.
 - **26.x:** neither mod has a 26.x version yet, nor do Book of Dragons and FAUNA Engine. Once both mods are out for it, it is worth checking whether they conflict there.
 
-## Installing
+<a name="installing"></a>
+<img src="branding/headers/install.png" alt="Installing" width="100%">
 
-Put the jar in the `mods` folder on the client and the server. MixinSquared is included in the jar, so nothing else is needed.
+Put the jar in the `mods` folder on the client and the server, next to Beyond the Bond and Draggle-Tail Utils. MixinSquared is included in the jar, so nothing else is needed.
 
-## Building
+<a name="building"></a>
+<img src="branding/headers/build.png" alt="Building" width="100%">
 
 Needs Java 21.
 
@@ -70,7 +102,14 @@ Needs Java 21.
 
 The jar is written to `build/libs/`. The first build downloads Minecraft and NeoForge, which takes a few minutes. Beyond the Bond, Book of Dragons and FAUNA Engine are fetched from CurseForge through [CurseMaven](https://www.cursemaven.com) for compiling only. They are not included in the jar.
 
-## Updating
+The banner, headers, badges, icon and in-game logo are pixel art drawn by the code in `branding/src/`. The badges show the versions in `gradle.properties`, so draw them again after changing `mod_version` there. This needs Node and Playwright:
+
+```bash
+node tools/build_branding.js
+```
+
+<a name="updating"></a>
+<img src="branding/headers/update.png" alt="When the Mods Update" width="100%">
 
 When Beyond the Bond or Draggle-Tail Utils updates:
 
@@ -78,6 +117,11 @@ When Beyond the Bond or Draggle-Tail Utils updates:
 2. If it reports that the two no longer conflict, the compat mod is not needed any more.
 3. If it reports that Beyond the Bond's redirect is not the one it knows, compare the new `btb$keepFlying` handler (in `RiderMixin`) with `KNOWN_BTB_HANDLER` in [`ConflictCheck.java`](src/main/java/dev/dragonsedge/dtubtbcompat/ConflictCheck.java). Then update the list and the check in [`TravelTimedMixin.java`](src/main/java/dev/dragonsedge/dtubtbcompat/mixin/TravelTimedMixin.java) so they match, and bump `mod_version` in `gradle.properties`.
 
-## License
+<a name="licence"></a>
+<img src="branding/headers/credits.png" alt="Licence and Credits" width="100%">
 
-MIT, see [LICENSE](LICENSE). This mod contains no code from Beyond the Bond, Draggle-Tail Utils, Book of Dragons or FAUNA Engine; those mods belong to their authors. [MixinSquared](https://github.com/Bawnorton/MixinSquared) by Bawnorton is MIT licensed and ships inside the jar with its license.
+MIT, see [LICENSE](LICENSE). This covers the code and the art in `branding/`.
+
+This mod contains no code from Beyond the Bond, Draggle-Tail Utils, Book of Dragons or FAUNA Engine; those mods belong to their authors. [MixinSquared](https://github.com/Bawnorton/MixinSquared) by Bawnorton is MIT licensed and ships inside the jar with its licence.
+
+The pixel art code in `branding/src/` is shared with Dragon's Edge. The pixel fonts in `branding/src/fonts/` (Jersey 10, Tiny5, Silkscreen and Monocraft) are under the SIL Open Font Licence, included next to them.

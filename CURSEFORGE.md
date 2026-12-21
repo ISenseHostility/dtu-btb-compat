@@ -1,13 +1,24 @@
-# CurseForge project
+# CurseForge listing
 
-Text and settings for the CurseForge project page. The description below can be pasted into the page editor as Markdown.
+Copy each block into the matching field on the CurseForge project page.
+
+## Title
+
+```
+Draggle-Tail Utils x Beyond the Bond Compat
+```
+
+## Summary
+
+```
+Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together without crashing.
+```
 
 ## Settings
 
 | Field | Value |
 |:--|:--|
-| Name | Draggle-Tail Utils x Beyond the Bond Compat |
-| Summary | Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together without crashing. |
+| Avatar | `branding/icon.png` |
 | Main category | Addons |
 | Other categories | Miscellaneous |
 | License | MIT |
@@ -27,24 +38,33 @@ Text and settings for the CurseForge project page. The description below can be 
 
 ## Description
 
-**Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together.**
+Paste this into the description editor's source-code view (the `<>` button).
 
-With both mods installed, the game crashes while loading with `Critical injection failure: Redirector btb$keepFlying ... failed injection check`. Install this mod next to both of them and the crash goes away. Both mods' flight changes then work: Draggle-Tail Utils' handling of ridden dragons caught in its nets, and Beyond the Bond's flight QTE.
+The images load from this repository's `branding/` folder, which only works
+while the repository is public. If it is private, upload the files from
+`branding/` in the editor instead, in the order they appear.
 
-**What causes the crash**
-
-Both mods change the same line of FAUNA Engine's flight code (`isQteActive()` in `FaunaBase.travelTimed`) with a mixin `@Redirect`, and only one redirect can own a call. This mod takes the redirect off Beyond the Bond's handler and adds the same check back in a way that works alongside Draggle-Tail Utils. Nothing else in either mod changes.
-
-**Good to know**
-
-- Only needed on Minecraft 1.21.1 (NeoForge). On 1.20.1 (Forge) the two mods already work together without it, and neither has a 26.x version yet.
-- Install it on the client and the server.
-- It does nothing unless both mods are installed and still conflict. If one of them fixes the conflict in an update, it logs that it is no longer needed.
-- If Beyond the Bond changes this part of its code, the compat mod does not guess. It logs an error under `DTU x BtB Compat` and asks for a newer version.
-- MixinSquared is included in the jar. Nothing else to install.
-
-Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on NeoForge 21.1.268.
-
-Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack. Source and issue tracker on [GitHub](https://github.com/ISenseHostility/dtu-btb-compat).
-
-*Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine belong to their authors. This is an unofficial compatibility patch and contains none of their code.*
+```html
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/banner.png" alt="DTU x BtB Compat" width="800"></p>
+<p style="text-align: center;"><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50"> <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50"> <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/side.png" alt="Install on client and server" height="50"> <a href="https://github.com/ISenseHostility/dtu-btb-compat"><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/github.png" alt="Source on GitHub" height="50"></a></p>
+<p><strong>Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together.</strong></p>
+<p>With both mods installed, the game crashes while loading. Install this mod next to both of them and the crash goes away. Both mods' flight changes then work: <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils">Draggle-Tail Utils</a>' handling of ridden dragons caught in its nets, and <a href="https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond">Beyond the Bond</a>'s flight QTE.</p>
+<p>Made for the <a href="https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk">Dragon's Edge</a> modpack, but it works in any pack with both mods.</p>
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/crash.png" alt="The Crash" width="800"></p>
+<p>Without this mod, the log ends with:</p>
+<pre>InjectionError: Critical injection failure: Redirector btb$keepFlying(...)Z in beyondthebond.mixins.json:RiderMixin from mod beyondthebond failed injection check, (0/1) succeeded.</pre>
+<p>Both mods change the same line of FAUNA Engine's flight code (<code>isQteActive()</code> in <code>FaunaBase.travelTimed</code>) with a mixin <code>@Redirect</code>, and only one redirect can own a call. The two changes do not actually disagree. Draggle-Tail Utils switches the QTE off while a ridden dragon is caught in a net, and Beyond the Bond switches it off while its own flight QTE runs.</p>
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/fix.png" alt="The Fix" width="800"></p>
+<p>This mod takes the redirect off Beyond the Bond's handler and adds the same check back in a way that runs after Draggle-Tail Utils' redirect. Both checks then apply. Nothing else in either mod changes.</p>
+<ul><li>It does nothing unless both mods are installed and still conflict. If one of them fixes the conflict in an update, it logs that it is no longer needed.</li><li>If Beyond the Bond changes this part of its code, the compat mod does not guess. It leaves Beyond the Bond alone and logs an error under <code>DTU x BtB Compat</code> asking for a newer version.</li></ul>
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/install.png" alt="Installing" width="800"></p>
+<p>Put the jar in the <code>mods</code> folder on the client and the server, next to Beyond the Bond and Draggle-Tail Utils. MixinSquared is included in the jar, so there is nothing else to install.</p>
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/tested.png" alt="Tested With" width="800"></p>
+<ul><li><strong>Minecraft</strong> 1.21.1, <strong>NeoForge</strong> 21.1.268</li><li><strong>Beyond the Bond</strong> 0.1.4</li><li><strong>Draggle-Tail Utils</strong> 2.4.1</li><li><strong>Book of Dragons</strong> 1.4.2, <strong>FAUNA Engine</strong> 1.3</li></ul>
+<p>Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack.</p>
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/versions.png" alt="Other Minecraft Versions" width="800"></p>
+<ul><li><strong>1.20.1 (Forge):</strong> not needed. The two mods already work together there.</li><li><strong>26.x:</strong> neither mod has a 26.x version yet.</li></ul>
+<p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/credits.png" alt="Licence and Credits" width="800"></p>
+<p>MIT licensed. Source code, the full explanation and the issue tracker are on <a href="https://github.com/ISenseHostility/dtu-btb-compat">GitHub</a>. <a href="https://github.com/Bawnorton/MixinSquared">MixinSquared</a> by Bawnorton is MIT licensed and ships inside the jar.</p>
+<p><em>Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine belong to their authors. This is an unofficial compatibility patch and contains none of their code.</em></p>
+```

@@ -1,0 +1,112 @@
+# Modrinth listing
+
+Copy each block into the matching field on the Modrinth project page.
+
+## Name
+
+```
+Draggle-Tail Utils x Beyond the Bond Compat
+```
+
+## URL
+
+```
+dtu-btb-compat
+```
+
+The README's Modrinth links point to `https://modrinth.com/mod/dtu-btb-compat`. If you pick another URL, change them too.
+
+## Summary
+
+```
+Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together without crashing.
+```
+
+## Settings
+
+| Field | Value |
+|:--|:--|
+| Icon | `branding/icon.png` |
+| Categories | Utility |
+| Environment | Client and server, required on both |
+| License | MIT |
+| Source | https://github.com/ISenseHostility/dtu-btb-compat |
+| Issues | https://github.com/ISenseHostility/dtu-btb-compat/issues |
+
+### Each version
+
+| Field | Value |
+|:--|:--|
+| Version number | the `mod_version` in `gradle.properties`, e.g. `1.0.0` |
+| Channel | Release |
+| Loaders | NeoForge |
+| Game versions | 1.21.1 |
+| Dependencies | Draggle-Tail Utils (`draggle-tail-utils`): *Required* |
+
+Beyond the Bond is not on Modrinth, so it cannot be added as a dependency. The description says it is needed and links to its CurseForge page.
+
+## Description
+
+Paste this into the description editor. Modrinth takes Markdown with some HTML.
+
+The images load from this repository's `branding/` folder, which only works
+while the repository is public. If they do not show, upload the files from
+`branding/` to the project's gallery and use those image links instead.
+
+```markdown
+![DTU x BtB Compat](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/banner.png)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50">
+  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50">
+  <img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/side.png" alt="Install on client and server" height="50">
+  <a href="https://github.com/ISenseHostility/dtu-btb-compat"><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/badges/github.png" alt="Source on GitHub" height="50"></a>
+</p>
+
+**Lets [Draggle-Tail Utils](https://modrinth.com/mod/draggle-tail-utils) and [Book of Dragons: Beyond the Bond](https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond) run together.**
+
+With both mods installed, the game crashes while loading. Install this mod next to both of them and the crash goes away. Both mods' flight changes then work: Draggle-Tail Utils' handling of ridden dragons caught in its nets, and Beyond the Bond's flight QTE.
+
+> **Needs Beyond the Bond**, which is only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond), so Modrinth cannot install it for you. Get it there. It also needs [Book of Dragons](https://modrinth.com/mod/book-of-dragons) and [FAUNA Engine](https://modrinth.com/mod/fauna-engine), which are on Modrinth.
+
+Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack, but it works in any pack with both mods.
+
+![The Crash](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/crash.png)
+
+Without this mod, the log ends with:
+
+    InjectionError: Critical injection failure: Redirector btb$keepFlying(...)Z in beyondthebond.mixins.json:RiderMixin from mod beyondthebond failed injection check, (0/1) succeeded.
+
+Both mods change the same line of FAUNA Engine's flight code (`isQteActive()` in `FaunaBase.travelTimed`) with a mixin `@Redirect`, and only one redirect can own a call. The two changes do not actually disagree. Draggle-Tail Utils switches the QTE off while a ridden dragon is caught in a net, and Beyond the Bond switches it off while its own flight QTE runs.
+
+![The Fix](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/fix.png)
+
+This mod takes the redirect off Beyond the Bond's handler and adds the same check back in a way that runs after Draggle-Tail Utils' redirect. Both checks then apply. Nothing else in either mod changes.
+
+- It does nothing unless both mods are installed and still conflict. If one of them fixes the conflict in an update, it logs that it is no longer needed.
+- If Beyond the Bond changes this part of its code, the compat mod does not guess. It leaves Beyond the Bond alone and logs an error under `DTU x BtB Compat` asking for a newer version.
+
+![Installing](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/install.png)
+
+Put the jar in the `mods` folder on the client and the server, next to Beyond the Bond and Draggle-Tail Utils. MixinSquared is included in the jar, so there is nothing else to install.
+
+![Tested With](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/tested.png)
+
+- **Minecraft** 1.21.1, **NeoForge** 21.1.268
+- **Beyond the Bond** 0.1.4
+- **Draggle-Tail Utils** 2.4.1
+- **Book of Dragons** 1.4.2, **FAUNA Engine** 1.3
+
+Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack.
+
+![Other Minecraft Versions](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/versions.png)
+
+- **1.20.1 (Forge):** not needed. The two mods already work together there.
+- **26.x:** neither mod has a 26.x version yet.
+
+![Licence and Credits](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/credits.png)
+
+MIT licensed. Source code, the full explanation and the issue tracker are on [GitHub](https://github.com/ISenseHostility/dtu-btb-compat). [MixinSquared](https://github.com/Bawnorton/MixinSquared) by Bawnorton is MIT licensed and ships inside the jar.
+
+*Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine belong to their authors. This is an unofficial compatibility patch and contains none of their code.*
+```
