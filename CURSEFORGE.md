@@ -34,7 +34,7 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 | Mod loader | NeoForge |
 | Environment | Client and Server |
 | Java | Java 21 |
-| Related projects | Beyond the Bond: *Required Dependency*. Draggle-Tail Utils: *Required Dependency* |
+| Related projects | *Required Dependency*: Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine |
 
 ## Description
 

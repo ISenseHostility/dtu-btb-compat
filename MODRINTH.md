@@ -41,7 +41,7 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 | Channel | Release |
 | Loaders | NeoForge |
 | Game versions | 1.21.1 |
-| Dependencies | Draggle-Tail Utils (`draggle-tail-utils`): *Required* |
+| Dependencies | *Required*: Draggle-Tail Utils (`draggle-tail-utils`), Book of Dragons (`book-of-dragons`) and FAUNA Engine (`fauna-engine`) |
 
 Beyond the Bond is not on Modrinth, so it cannot be added as a dependency. The description says it is needed and links to its CurseForge page.
 
@@ -67,7 +67,7 @@ while the repository is public. If they do not show, upload the files from
 
 With both mods installed, the game crashes while loading. Install this mod next to both of them and the crash goes away. Both mods' flight changes then work: Draggle-Tail Utils' handling of ridden dragons caught in its nets, and Beyond the Bond's flight QTE.
 
-> **Needs Beyond the Bond**, which is only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond), so Modrinth cannot install it for you. Get it there. It also needs [Book of Dragons](https://modrinth.com/mod/book-of-dragons) and [FAUNA Engine](https://modrinth.com/mod/fauna-engine), which are on Modrinth.
+> **Needs Beyond the Bond**, which is only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond), so Modrinth cannot install it for you. Get it there. The other mods it needs, Draggle-Tail Utils, [Book of Dragons](https://modrinth.com/mod/book-of-dragons) and [FAUNA Engine](https://modrinth.com/mod/fauna-engine), are on Modrinth and listed as dependencies.
 
 Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack, but it works in any pack with both mods.
 
