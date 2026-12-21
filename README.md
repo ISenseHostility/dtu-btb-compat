@@ -38,7 +38,7 @@ It does nothing, and logs why, when:
 - either mod stops redirecting that call, for example after fixing the conflict on its side. This mod can then be removed;
 - Beyond the Bond's handler is no longer the one it knows (see [Updating](#updating)). Rather than guess, it leaves the handler alone and logs an error asking for a newer version of this mod.
 
-Its log lines are under `DTU x BtB Compat`.
+Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracker](https://github.com/ISenseHostility/dtu-btb-compat/issues).
 
 ## Tested with
 

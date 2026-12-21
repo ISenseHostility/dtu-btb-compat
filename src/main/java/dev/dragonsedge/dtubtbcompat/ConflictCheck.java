@@ -128,7 +128,8 @@ public final class ConflictCheck {
         if (btbHandlers.size() != 1 || !KNOWN_BTB_HANDLER.equals(describe(btbHandlers.get(0).method()))) {
             LOGGER.error("With {}, Beyond the Bond's redirect of isQteActive() in FaunaBase.travelTimed ({}) is not the "
                     + "one this version of the compat mod knows how to replace, so it leaves it alone and the two "
-                    + "mods will most likely still crash together. Look for a newer version of this mod.",
+                    + "mods will most likely still crash together. Look for a newer version of this mod at "
+                    + "https://github.com/ISenseHostility/dtu-btb-compat",
                     versions, btbHandlers.stream().map(Handler::describe).toList());
             return false;
         }

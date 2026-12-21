@@ -1,12 +1,14 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="${mod_license}"
+issueTrackerURL="${mod_url}/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
+displayURL="${mod_url}"
 description='''
 Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together.
 

@@ -11,7 +11,8 @@ Text and settings for the CurseForge project page. The description below can be 
 | Main category | Addons |
 | Other categories | Miscellaneous |
 | License | MIT |
-| Source | link to the GitHub repository |
+| Source | https://github.com/ISenseHostility/dtu-btb-compat |
+| Issues | https://github.com/ISenseHostility/dtu-btb-compat/issues |
 
 ### Each file
 
@@ -43,6 +44,6 @@ Both mods change the same line of FAUNA Engine's flight code (`isQteActive()` in
 
 Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on NeoForge 21.1.268.
 
-Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack. Source and issue tracker on GitHub.
+Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack. Source and issue tracker on [GitHub](https://github.com/ISenseHostility/dtu-btb-compat).
 
 *Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine belong to their authors. This is an unofficial compatibility patch and contains none of their code.*
