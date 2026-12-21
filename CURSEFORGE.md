@@ -37,6 +37,7 @@ Both mods change the same line of FAUNA Engine's flight code (`isQteActive()` in
 
 **Good to know**
 
+- Only needed on Minecraft 1.21.1 (NeoForge). On 1.20.1 (Forge) the two mods already work together without it, and neither has a 26.x version yet.
 - Install it on the client and the server.
 - It does nothing unless both mods are installed and still conflict. If one of them fixes the conflict in an update, it logs that it is no longer needed.
 - If Beyond the Bond changes this part of its code, the compat mod does not guess. It logs an error under `DTU x BtB Compat` and asks for a newer version.

@@ -49,6 +49,13 @@ Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracke
 
 Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack. The mixin output was checked to confirm that `travelTimed` calls Draggle-Tail Utils' redirect and then this mod's check.
 
+## Other Minecraft versions
+
+Only Minecraft 1.21.1 on NeoForge needs this mod.
+
+- **1.20.1 (Forge):** both mods have 1.20.1 versions, and they already work together there. On 1.20.1, Beyond the Bond does not redirect the call. It changes the value `isQteActive()` returns while `travelTimed` runs, and that chains with Draggle-Tail Utils' redirect. Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on Forge 47.4.32: the server starts, and both mods' changes are in `FaunaBase`.
+- **26.x:** neither mod has a 26.x version yet, nor do Book of Dragons and FAUNA Engine. Once both mods are out for it, it is worth checking whether they conflict there.
+
 ## Installing
 
 Put the jar in the `mods` folder on the client and the server. MixinSquared is included in the jar, so nothing else is needed.
