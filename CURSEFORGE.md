@@ -20,7 +20,7 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 |:--|:--|
 | Avatar | `branding/icon.png` |
 | Main category | Addons |
-| Other categories | Miscellaneous |
+| Other categories | Utility & QoL, Mobs |
 | License | MIT |
 | Source | https://github.com/ISenseHostility/dtu-btb-compat |
 | Issues | https://github.com/ISenseHostility/dtu-btb-compat/issues |

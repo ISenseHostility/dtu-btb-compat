@@ -27,7 +27,7 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 | Field | Value |
 |:--|:--|
 | Icon | `branding/icon.png` |
-| Categories | Utility |
+| Categories | Utility, Mobs |
 | Environment | Client and server, required on both |
 | License | MIT |
 | Source | https://github.com/ISenseHostility/dtu-btb-compat |
