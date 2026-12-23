@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0
+
+For players:
+
+- **No more freeze when a Dragon Eye looks for a lair.** The game used to load the whole lair, two million blocks, just to learn how big it is. Now only its size is read. Building a lair in the world is also faster.
+- **Dragon eggs from chests hatch in survival.** Beyond the Bond's eggs only carry a young dragon when a dragon laid them, so an egg from a loot table stayed an egg. It now gets a wild dragon's traits when a player sets it down, as it already did in creative mode.
+- **The Prowess lesson works.** It counts bites made while riding, but with Book of Dragons 1.4.2 the attack key only breathes fire. While that lesson runs, the attack key bites. When it ends, the key breathes fire again.
+
+For datapacks and modpacks:
+
+- A new advancement trigger, `dtu_btb_compat:dragon_bond`, reports games, baths, barrel rolls, lessons, raised stats and hatched eggs. The README lists its conditions.
+
+These parts are separate from the crash fix. If an update to a mod changes the code one of them hooks into, that part switches itself off and the game still starts.
+
+Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on NeoForge 21.1.268.
+
 ## 1.0.0
 
 First release.

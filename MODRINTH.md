@@ -37,7 +37,7 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 
 | Field | Value |
 |:--|:--|
-| Version number | the `mod_version` in `gradle.properties`, e.g. `1.0.0` |
+| Version number | the `mod_version` in `gradle.properties`, e.g. `1.1.0` |
 | Channel | Release |
 | Loaders | NeoForge |
 | Game versions | 1.21.1 |
@@ -81,10 +81,19 @@ Both mods change the same line of FAUNA Engine's flight code (`isQteActive()` in
 
 ![The Fix](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/fix.png)
 
-This mod takes the redirect off Beyond the Bond's handler and adds the same check back in a way that runs after Draggle-Tail Utils' redirect. Both checks then apply. Nothing else in either mod changes.
+This mod takes the redirect off Beyond the Bond's handler and adds the same check back in a way that runs after Draggle-Tail Utils' redirect. Both checks then apply.
 
-- It does nothing unless both mods are installed and still conflict. If one of them fixes the conflict in an update, it logs that it is no longer needed.
+- This part does nothing unless both mods are installed and still conflict. If one of them fixes the conflict in an update, it logs that it is no longer needed.
 - If Beyond the Bond changes this part of its code, the compat mod does not guess. It leaves Beyond the Bond alone and logs an error under `DTU x BtB Compat` asking for a newer version.
+
+![What Else It Does](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/more.png)
+
+- **Dragon Eye:** The server no longer stands still while a Dragon Eye looks for a lair. Building a lair in the world is faster too.
+- **Eggs from chests:** A Beyond the Bond egg from a chest never hatched in survival. Now it does, with a wild dragon's traits.
+- **Prowess lesson:** It counts bites made while riding, but the attack key only breathed fire. While that lesson runs, the attack key bites.
+- **For datapacks:** The advancement trigger `dtu_btb_compat:dragon_bond` lets quest books and datapacks see games, baths, lessons, raised stats and hatched eggs. Its conditions are listed on GitHub.
+
+These parts are separate from the crash fix. If an update changes the code one of them hooks into, it is skipped and the game still starts.
 
 ![Installing](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/install.png)
 
@@ -97,7 +106,7 @@ Put the jar in the `mods` folder on the client and the server, next to Beyond th
 - **Draggle-Tail Utils** 2.4.1
 - **Book of Dragons** 1.4.2, **FAUNA Engine** 1.3
 
-Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack.
+Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack, and in the game itself.
 
 ![Other Minecraft Versions](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/versions.png)
 
