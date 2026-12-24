@@ -1,0 +1,22 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.dragonsedge.dtubtbcompat.mixin",
+  "plugin": "dev.dragonsedge.dtubtbcompat.ExtrasMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "bond.BondItemsMixin",
+    "bond.DragonActivitiesMixin",
+    "bond.DragonBaseMixin",
+    "bond.FaunaWorldEventsMixin",
+    "bond.HatchingCradleEntityMixin",
+    "bond.StatTrainingMixin",
+    "bond.TrainingSessionMixin",
+    "lair.SinglePoolElementMixin",
+    "lair.StructureTemplateAccess",
+    "lair.StructureTemplateManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -118,6 +118,7 @@ function banner(p) {
 const HEADERS = {
   crash: ['The Crash', 'bolt'],
   fix: ['The Fix', 'chain'],
+  more: ['What Else It Does', 'dragon'],
   tested: ['Tested With', 'shield'],
   versions: ['Other Minecraft Versions', 'map'],
   install: ['Installing', 'download'],

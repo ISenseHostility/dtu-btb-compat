@@ -50,7 +50,7 @@ const jobs = [
     t: 'DTU x BtB Compat', s1: 'Draggle-Tail Utils and Beyond the Bond', s2: 'flying together without a crash.',
     chips: [`MC ${V.minecraft}`, 'NEOFORGE', 'CLIENT + SERVER'], fine: true,
   }],
-  ...['crash', 'fix', 'tested', 'versions', 'install', 'build', 'update', 'credits']
+  ...['crash', 'fix', 'more', 'tested', 'versions', 'install', 'build', 'update', 'credits']
     .map(k => [`branding/headers/${k}.png`, 'header', { k }]),
   ['branding/icon.png', 'packIcon', { scale: 5 }],
   ['src/main/resources/logo.png', 'packIcon', { scale: 2 }],

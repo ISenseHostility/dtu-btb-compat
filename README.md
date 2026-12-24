@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://www.minecraft.net"><img src="branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50"></a>
   <a href="https://neoforged.net"><img src="branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.0.0" height="50"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.1.0" height="50"></a>
   <a href="#installing"><img src="branding/badges/side.png" alt="Install on client and server" height="50"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat"><img src="branding/badges/curseforge.png" alt="Get it on CurseForge" height="50"></a>
   <a href="https://modrinth.com/mod/dtu-btb-compat"><img src="branding/badges/modrinth.png" alt="Get it on Modrinth" height="50"></a>
@@ -14,7 +14,7 @@
 
 <p align="center">
   A small NeoForge 1.21.1 mod that lets <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils">Draggle-Tail Utils</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond">Book of Dragons: Beyond the Bond</a> run together.<br>
-  Without it, the game crashes at startup when both are installed.
+  Without it, the game crashes at startup when both are installed. It also fixes a few smaller things between them.
 </p>
 
 <p align="center">
@@ -22,6 +22,7 @@
   <a href="https://modrinth.com/mod/dtu-btb-compat">Modrinth</a> ·
   <a href="#installing">Install</a> ·
   <a href="#the-fix">How it works</a> ·
+  <a href="#also-fixed">What else it does</a> ·
   <a href="#building">Build</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/ISenseHostility/dtu-btb-compat/issues">Report a problem</a>
@@ -69,6 +70,44 @@ It does nothing, and logs why, when:
 
 Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracker](https://github.com/ISenseHostility/dtu-btb-compat/issues).
 
+<a name="also-fixed"></a>
+<img src="branding/headers/more.png" alt="What Else It Does" width="100%">
+
+| | Before | With this mod |
+|:--|:--|:--|
+| **Dragon Eye** | The server stands still while a Dragon Eye looks for a lair: the game loads the whole lair, two million blocks, to learn its size. | Only the size is read from the file. Building a lair in the world is faster too. |
+| **Eggs from chests** | Beyond the Bond's eggs carry a young dragon only if a dragon laid them. One from a loot table never hatches in survival. | It gets a wild dragon's traits when a player sets it down, as it already did in creative mode. |
+| **Prowess lesson** | The lesson counts bites made while riding, but with Book of Dragons 1.4.2 the attack key only breathes fire. | The attack key bites while that lesson runs. |
+
+Each part needs only the mod it is about: the first Draggle-Tail Utils, the others Beyond the Bond. They are separate from the crash fix. If an update changes the code one of them hooks into, it is skipped and the game still starts.
+
+### For datapacks: `dtu_btb_compat:dragon_bond`
+
+Beyond the Bond has no advancements of its own. This advancement trigger lets a datapack or a quest book see what a player does with a dragon:
+
+```json
+{
+  "criteria": {
+    "lesson": {
+      "trigger": "dtu_btb_compat:dragon_bond",
+      "conditions": { "event": "stat", "kind": ["con"], "rank": ["A", "S"] }
+    }
+  }
+}
+```
+
+| Condition | Meaning |
+|:--|:--|
+| `event` | Required. `activity`, `lesson` (the obedience lesson, all four steps), `stat` (a stat raised by a point, or already as high as training takes it) or `hatch` |
+| `kind` | For an activity: `tag`, `fetch`, `plush`, `race`, `spar`, `bath`, `rest_together`, `fly`, `acrobatics` or `live_prey`. For a stat: `con`, `ath`, `agi`, `prw`, `pot` or `vig` |
+| `rank` | For a stat: the rank it is at now, `D`, `C`, `B`, `A` or `S` |
+| `species` | The dragon's species, such as `deadly_nadder` |
+| `found` | For a hatched egg: `true` if it came from a chest, `false` if a dragon laid it |
+| `species_hatched` | For a hatched egg: how many species this player has hatched, as a number or `{ "min": 3 }`. Counting starts with version 1.1.0 |
+| `player` | The usual conditions on the player |
+
+`kind`, `rank` and `species` are lists, and any one of the values will do. Leave a condition out to allow anything.
+
 <a name="tested-with"></a>
 <img src="branding/headers/tested.png" alt="Tested With" width="100%">
 
@@ -77,7 +116,7 @@ Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracke
 - Draggle-Tail Utils 2.4.1
 - Book of Dragons 1.4.2, FAUNA Engine 1.3
 
-Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack. The mixin output was checked to confirm that `travelTimed` calls Draggle-Tail Utils' redirect and then this mod's check.
+Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack. The mixin output was checked to confirm that `travelTimed` calls Draggle-Tail Utils' redirect and then this mod's check. The Dragon Eye, eggs from chests, all six stat lessons, fetch and bathing were also tried in the game itself.
 
 <a name="other-minecraft-versions"></a>
 <img src="branding/headers/versions.png" alt="Other Minecraft Versions" width="100%">
@@ -117,6 +156,8 @@ When Beyond the Bond or Draggle-Tail Utils updates:
 1. Start the game or a server with both, and look for `DTU x BtB Compat` in the log.
 2. If it reports that the two no longer conflict, the compat mod is not needed any more.
 3. If it reports that Beyond the Bond's redirect is not the one it knows, compare the new `btb$keepFlying` handler (in `RiderMixin`) with `KNOWN_BTB_HANDLER` in [`ConflictCheck.java`](src/main/java/dev/dragonsedge/dtubtbcompat/ConflictCheck.java). Then update the list and the check in [`TravelTimedMixin.java`](src/main/java/dev/dragonsedge/dtubtbcompat/mixin/TravelTimedMixin.java) so they match, bump `mod_version` in `gradle.properties`, and add the version to [`CHANGELOG.md`](CHANGELOG.md).
+
+The mixins behind [What Else It Does](#also-fixed) are in `mixin/bond` and `mixin/lair`. One that no longer fits is skipped without an error, so after an update try them in the game: look through a Dragon Eye, set down an egg from a chest, and finish a Prowess lesson.
 
 <a name="licence"></a>
 <img src="branding/headers/credits.png" alt="Licence and Credits" width="100%">
