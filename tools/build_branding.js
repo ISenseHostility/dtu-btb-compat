@@ -59,7 +59,6 @@ const jobs = [
   ['branding/badges/version.png', 'badge', { icon: 'chain', cap: 'VERSION', val: V.version }],
   ['branding/badges/side.png', 'badge', { icon: 'server', cap: 'INSTALL ON', val: 'Client + Server' }],
   ['branding/badges/curseforge.png', 'badge', { icon: 'download', cap: 'GET IT ON', val: 'CurseForge' }],
-  ['branding/badges/modrinth.png', 'badge', { icon: 'download', cap: 'GET IT ON', val: 'Modrinth' }],
   ['branding/badges/github.png', 'badge', { icon: 'code', cap: 'SOURCE ON', val: 'GitHub' }],
   ['branding/badges/licence.png', 'badge', { icon: 'scroll', cap: 'LICENCE', val: 'MIT' }],
   ...(sheet ? [['branding/sheet.png', 'sheet', {}]] : []),
