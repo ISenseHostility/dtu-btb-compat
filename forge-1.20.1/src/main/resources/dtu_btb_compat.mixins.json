@@ -1,0 +1,19 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.dragonsedge.dtubtbcompat.mixin",
+  "plugin": "dev.dragonsedge.dtubtbcompat.OptionalMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "dtu_btb_compat.refmap.json",
+  "mixins": [
+    "bond.BondItemsMixin",
+    "bond.DragonBaseMixin",
+    "bond.StatTrainingMixin",
+    "lair.SinglePoolElementMixin",
+    "lair.StructureTemplateAccess",
+    "lair.StructureTemplateManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

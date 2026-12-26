@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0 for Forge 1.20.1
+
+The first version for Minecraft 1.20.1. The two mods already start together there, so it has no crash fix. It has the three smaller fixes from the NeoForge version:
+
+- **No more freeze when a Dragon Eye looks for a lair.** Only the lair's size is read, not the whole lair.
+- **Dragon eggs from chests hatch in survival.** They get a wild dragon's traits when a player sets them down.
+- **The Prowess lesson works.** While that lesson runs, the attack key bites. When it ends, the key breathes fire again.
+
+The advancement trigger `dtu_btb_compat:dragon_bond` is only in the NeoForge version. Nothing else has to be installed.
+
+Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on Forge 47.4.32.
+
 ## 1.1.0
 
 For players:

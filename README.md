@@ -14,7 +14,8 @@
 
 <p align="center">
   A small NeoForge 1.21.1 mod that lets <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils">Draggle-Tail Utils</a> and <a href="https://www.curseforge.com/minecraft/mc-mods/beyond-the-bond">Book of Dragons: Beyond the Bond</a> run together.<br>
-  Without it, the game crashes at startup when both are installed. It also fixes a few smaller things between them.
+  Without it, the game crashes at startup when both are installed. It also fixes a few smaller things between them.<br>
+  For Minecraft 1.20.1 on Forge, where the two do not crash, there is a <a href="#other-minecraft-versions">version with just the smaller fixes</a>.
 </p>
 
 <p align="center">
@@ -121,9 +122,15 @@ Tested on a dedicated server with these mods alone and in the full Dragon's Edge
 <a name="other-minecraft-versions"></a>
 <img src="branding/headers/versions.png" alt="Other Minecraft Versions" width="100%">
 
-Only Minecraft 1.21.1 on NeoForge needs this mod.
+Only Minecraft 1.21.1 on NeoForge has the crash.
 
-- **1.20.1 (Forge):** both mods have 1.20.1 versions, and they already work together there. On 1.20.1, Beyond the Bond does not redirect the call. It changes the value `isQteActive()` returns while `travelTimed` runs, and that chains with Draggle-Tail Utils' redirect. Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on Forge 47.4.32: the server starts, and both mods' changes are in `FaunaBase`.
+- **1.20.1 (Forge):** both mods have 1.20.1 versions, and they already start together there. They still have the three problems in [What Else It Does](#also-fixed), so there is a Forge version of this mod with those three fixes. It has no crash fix, because there is no crash, and it does not have the `dtu_btb_compat:dragon_bond` trigger. It needs nothing else installed. Its code is in [`forge-1.20.1/`](forge-1.20.1).
+
+  Tested on Forge 47.4.32 with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3, on a dedicated server and with a client joined to it. A Dragon Eye search that has to load a lair took about 2 seconds before and under half a second with this mod.
+
+  There is no crash because on 1.20.1 Beyond the Bond does not redirect the call. It changes the value `isQteActive()` returns while `travelTimed` runs, and that chains with Draggle-Tail Utils' redirect.
+- **1.20.1 (NeoForge):** NeoForge's own 1.20.1 version stops at 47.1.106, and Book of Dragons, FAUNA Engine and Beyond the Bond need Forge 47.4 or newer. They do not start there.
+- **Fabric:** neither mod has a Fabric version.
 - **26.x:** neither mod has a 26.x version yet, nor do Book of Dragons and FAUNA Engine. Once both mods are out for it, it is worth checking whether they conflict there.
 
 <a name="installing"></a>
@@ -131,16 +138,18 @@ Only Minecraft 1.21.1 on NeoForge needs this mod.
 
 Put the jar in the `mods` folder on the client and the server, next to Beyond the Bond and Draggle-Tail Utils. MixinSquared is included in the jar, so nothing else is needed.
 
+The file name says what it is for: `neoforge-1.21.1` or `forge-1.20.1`.
+
 <a name="building"></a>
 <img src="branding/headers/build.png" alt="Building" width="100%">
 
-Needs Java 21.
+Needs Java 21, and Java 17 for the Forge version.
 
 ```bash
 ./gradlew build
 ```
 
-The jar is written to `build/libs/`. The first build downloads Minecraft and NeoForge, which takes a few minutes. Beyond the Bond, Book of Dragons and FAUNA Engine are fetched from CurseForge through [CurseMaven](https://www.cursemaven.com) for compiling only. They are not included in the jar.
+The NeoForge jar is written to `build/libs/` and the Forge jar to `forge-1.20.1/build/libs/`. To build only one of them, use `./gradlew :build` or `./gradlew :forge-1.20.1:build`. The first build downloads Minecraft, NeoForge and Forge, which takes a few minutes. Beyond the Bond, Book of Dragons and FAUNA Engine are fetched from CurseForge through [CurseMaven](https://www.cursemaven.com) for compiling only. They are not included in the jar.
 
 The banner, headers, badges, icon and in-game logo are pixel art drawn by the code in `branding/src/`. The badges show the versions in `gradle.properties`, so draw them again after changing `mod_version` there. This needs Node and Playwright:
 
@@ -157,7 +166,7 @@ When Beyond the Bond or Draggle-Tail Utils updates:
 2. If it reports that the two no longer conflict, the compat mod is not needed any more.
 3. If it reports that Beyond the Bond's redirect is not the one it knows, compare the new `btb$keepFlying` handler (in `RiderMixin`) with `KNOWN_BTB_HANDLER` in [`ConflictCheck.java`](src/main/java/dev/dragonsedge/dtubtbcompat/ConflictCheck.java). Then update the list and the check in [`TravelTimedMixin.java`](src/main/java/dev/dragonsedge/dtubtbcompat/mixin/TravelTimedMixin.java) so they match, bump `mod_version` in `gradle.properties`, and add the version to [`CHANGELOG.md`](CHANGELOG.md).
 
-The mixins behind [What Else It Does](#also-fixed) are in `mixin/bond` and `mixin/lair`. One that no longer fits is skipped without an error, so after an update try them in the game: look through a Dragon Eye, set down an egg from a chest, and finish a Prowess lesson.
+The mixins behind [What Else It Does](#also-fixed) are in `mixin/bond` and `mixin/lair`, and the Forge version has its own copies in the same folders under `forge-1.20.1/`. One that no longer fits is skipped without an error, so after an update try them in the game: look through a Dragon Eye, set down an egg from a chest, and finish a Prowess lesson.
 
 <a name="licence"></a>
 <img src="branding/headers/credits.png" alt="Licence and Credits" width="100%">
