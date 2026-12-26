@@ -30,10 +30,10 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 | Field | Value |
 |:--|:--|
 | Release type | Release |
-| Game version | 1.21.1 |
-| Mod loader | NeoForge |
+| Game version | 1.21.1 for the `neoforge` jar, 1.20.1 for the `forge` jar |
+| Mod loader | NeoForge for the `neoforge` jar, Forge for the `forge` jar |
 | Environment | Client and Server |
-| Java | Java 21 |
+| Java | Java 21 for the `neoforge` jar, Java 17 for the `forge` jar |
 | Related projects | *Required Dependency*: Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine |
 
 ## Description
@@ -68,7 +68,7 @@ Each badge gives a width as well as a height: CurseForge drops an image's height
 <ul><li><strong>Minecraft</strong> 1.21.1, <strong>NeoForge</strong> 21.1.268</li><li><strong>Beyond the Bond</strong> 0.1.4</li><li><strong>Draggle-Tail Utils</strong> 2.4.1</li><li><strong>Book of Dragons</strong> 1.4.2, <strong>FAUNA Engine</strong> 1.3</li></ul>
 <p>Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack, and in the game itself.</p>
 <p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/versions.png" alt="Other Minecraft Versions" width="800"></p>
-<ul><li><strong>1.20.1 (Forge):</strong> not needed. The two mods already work together there.</li><li><strong>26.x:</strong> neither mod has a 26.x version yet.</li></ul>
+<ul><li><strong>1.20.1 (Forge):</strong> the two mods already start together there, so there is no crash to fix. There is a Forge file with the other three fixes: the Dragon Eye, eggs from chests and the Prowess lesson.</li><li><strong>Fabric and 26.x:</strong> neither mod has a version for them yet.</li></ul>
 <p><img src="https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/credits.png" alt="Licence and Credits" width="800"></p>
 <p>MIT licensed. Source code, the full explanation and the issue tracker are on <a href="https://github.com/ISenseHostility/dtu-btb-compat">GitHub</a>. <a href="https://github.com/Bawnorton/MixinSquared">MixinSquared</a> by Bawnorton is MIT licensed and ships inside the jar.</p>
 <p><em>Beyond the Bond, Draggle-Tail Utils, Book of Dragons and FAUNA Engine belong to their authors. This is an unofficial compatibility patch and contains none of their code.</em></p>

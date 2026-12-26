@@ -39,8 +39,8 @@ Lets Draggle-Tail Utils and Book of Dragons: Beyond the Bond run together withou
 |:--|:--|
 | Version number | the `mod_version` in `gradle.properties`, e.g. `1.1.0` |
 | Channel | Release |
-| Loaders | NeoForge |
-| Game versions | 1.21.1 |
+| Loaders | NeoForge for the `neoforge` jar, Forge for the `forge` jar |
+| Game versions | 1.21.1 for the `neoforge` jar, 1.20.1 for the `forge` jar |
 | Dependencies | *Required*: Draggle-Tail Utils (`draggle-tail-utils`), Book of Dragons (`book-of-dragons`) and FAUNA Engine (`fauna-engine`) |
 
 Beyond the Bond is not on Modrinth, so it cannot be added as a dependency. The description says it is needed and links to its CurseForge page.
@@ -110,8 +110,8 @@ Tested on a dedicated server with these mods alone and in the full Dragon's Edge
 
 ![Other Minecraft Versions](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/versions.png)
 
-- **1.20.1 (Forge):** not needed. The two mods already work together there.
-- **26.x:** neither mod has a 26.x version yet.
+- **1.20.1 (Forge):** the two mods already start together there, so there is no crash to fix. There is a Forge file with the other three fixes: the Dragon Eye, eggs from chests and the Prowess lesson.
+- **Fabric and 26.x:** neither mod has a version for them yet.
 
 ![Licence and Credits](https://raw.githubusercontent.com/ISenseHostility/dtu-btb-compat/main/branding/headers/credits.png)
 

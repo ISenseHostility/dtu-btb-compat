@@ -10,3 +10,6 @@ plugins {
 }
 
 rootProject.name = 'dtu-btb-compat'
+
+// Forge 1.20.1, where the two mods already run together: only the smaller fixes.
+include 'forge-1.20.1'

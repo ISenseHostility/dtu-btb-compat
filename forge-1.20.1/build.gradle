@@ -1,0 +1,76 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "dtu-btb-compat-forge-${forge_minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://www.cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+}
+
+legacyForge {
+    version = "${forge_minecraft_version}-${forge_version}"
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // Compiled against, never shipped. Project id - file id on CurseForge.
+    modCompileOnly 'curse.maven:beyond-the-bond-1831857:9953780'   // Beyond the Bond 0.1.4
+    modCompileOnly 'curse.maven:book-of-dragons-1413424:9692305'   // Book of Dragons 1.4.2
+    modCompileOnly 'curse.maven:fauna-engine-1766276:9692279'      // FAUNA Engine 1.3
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version: forge_minecraft_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_license      : mod_license,
+            mod_version      : mod_version,
+            mod_authors      : mod_authors,
+            mod_url          : mod_url,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+legacyForge.ideSyncTask generateModMetadata
+
+tasks.named('processResources') {
+    from(rootProject.file('src/main/resources/logo.png'))
+}
+
+tasks.named('jar') {
+    var licenseName = "LICENSE_${mod_id}"
+    from(rootProject.file('LICENSE')) { rename { licenseName } }
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json"])
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
