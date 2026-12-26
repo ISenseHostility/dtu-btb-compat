@@ -8,7 +8,6 @@
   <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.1.0" height="50"></a>
   <a href="#installing"><img src="branding/badges/side.png" alt="Install on client and server" height="50"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat"><img src="branding/badges/curseforge.png" alt="Get it on CurseForge" height="50"></a>
-  <a href="https://modrinth.com/mod/dtu-btb-compat"><img src="branding/badges/modrinth.png" alt="Get it on Modrinth" height="50"></a>
   <a href="LICENSE"><img src="branding/badges/licence.png" alt="MIT licence" height="50"></a>
 </p>
 
@@ -20,7 +19,6 @@
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><b>Download</b></a> ·
-  <a href="https://modrinth.com/mod/dtu-btb-compat">Modrinth</a> ·
   <a href="#installing">Install</a> ·
   <a href="#the-fix">How it works</a> ·
   <a href="#also-fixed">What else it does</a> ·
