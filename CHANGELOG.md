@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- **A clear message with Book of Dragons 1.4.3.** Beyond the Bond 0.1.4 and Draggle-Tail Utils 2.4.1 do not work with Book of Dragons 1.4.3 or FAUNA Engine 1.4 yet, but both let you install them, and the game then crashes while loading. With this version, NeoForge says which mods do not fit and which versions to go back to: Book of Dragons 1.4.2 and FAUNA Engine 1.3.
+
+Only for NeoForge 1.21.1. Nothing else has changed since 1.1.0. A later version will take the limit out when both mods support Book of Dragons 1.4.3.
+
+Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on NeoForge 21.1.268.
+
 ## 1.1.0 for Forge 1.20.1
 
 The first version for Minecraft 1.20.1. The two mods already start together there, so it has no crash fix. It has the three smaller fixes from the NeoForge version:

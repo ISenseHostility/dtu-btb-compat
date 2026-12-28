@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://www.minecraft.net"><img src="branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50"></a>
   <a href="https://neoforged.net"><img src="branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.1.0" height="50"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.1.1" height="50"></a>
   <a href="#installing"><img src="branding/badges/side.png" alt="Install on client and server" height="50"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat"><img src="branding/badges/curseforge.png" alt="Get it on CurseForge" height="50"></a>
   <a href="LICENSE"><img src="branding/badges/licence.png" alt="MIT licence" height="50"></a>
@@ -157,6 +157,8 @@ node tools/build_branding.js
 
 <a name="updating"></a>
 <img src="branding/headers/update.png" alt="When the Mods Update" width="100%">
+
+**Book of Dragons 1.4.3 and FAUNA Engine 1.4 do not work yet.** They removed classes that Beyond the Bond 0.1.4 and Draggle-Tail Utils 2.4.1 build on. Stay on Book of Dragons 1.4.2 and FAUNA Engine 1.3. On NeoForge, this mod refuses the newer ones with a message instead of a crash. When both mods support 1.4.3, take the two `incompatible` entries out of [`neoforge.mods.toml`](src/main/templates/META-INF/neoforge.mods.toml).
 
 When Beyond the Bond or Draggle-Tail Utils updates:
 
