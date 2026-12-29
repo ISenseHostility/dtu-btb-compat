@@ -47,13 +47,20 @@ const V = {
   neoforge: props.neo_version.split('.').slice(0, 2).join('.') + '.x',
 };
 
+// A picture that moves is saved twice: the whole loop as a GIF, and its first
+// frame as a PNG. The CurseForge page that is online loads the PNGs.
+const moving = (out, kind, params) => [
+  [`${out}.png`, kind, params],
+  [`${out}.gif`, kind, { ...params, frames: 48, delay: 80 }],
+];
+
 const jobs = [
-  ['branding/banner.png', 'banner', {
+  ...moving('branding/banner', 'banner', {
     t: 'DTU x BtB Compat', s1: 'Draggle-Tail Utils and Beyond the Bond', s2: 'flying together without a crash.',
     chips: [`MC ${V.minecraft}`, 'NEOFORGE', 'CLIENT + SERVER'], fine: true,
-  }],
+  }),
   ...['crash', 'fix', 'more', 'tested', 'versions', 'install', 'build', 'update', 'credits']
-    .map(k => [`branding/headers/${k}.png`, 'header', { k }]),
+    .flatMap(k => moving(`branding/headers/${k}`, 'header', { k })),
   ['branding/icon.png', 'packIcon', { scale: 5 }],
   ['branding/icon.gif', 'packIcon', { scale: 5, frames: 24, delay: 80 }],
   ['src/main/resources/logo.png', 'packIcon', { scale: 2 }],
@@ -67,25 +74,51 @@ const jobs = [
   ...(sheet ? [['branding/sheet.png', 'sheet', {}]] : []),
 ].filter(([out]) => !filters.length || filters.some(f => out.includes(f)));
 
-// PNG frames as one looping GIF, with the exact colours of the art. Pixels
-// that stay the same are left out, which keeps the file small.
+// PNG frames as one looping GIF. Pixels that stay the same are left out,
+// which keeps the file small.
 function gif(shots, delay) {
   const frames = shots.map(shot => PNG.sync.read(shot));
-  const { width, height } = frames[0];
-  const colors = new Map(); // entry 0 of the palette is see-through
-  const indexed = frames.map(({ data }) => Array.from({ length: width * height }, (_, p) => {
-    if (data[p * 4 + 3] < 128) return 0;
-    const rgb = data.readUIntBE(p * 4, 3);
-    if (!colors.has(rgb)) colors.set(rgb, colors.size + 1);
-    return colors.get(rgb);
-  }));
-  if (colors.size > 255) throw new Error(`a GIF holds 255 colours, not ${colors.size}`);
-  const palette = [[0, 0, 0], ...[...colors.keys()].map(rgb => [rgb >> 16, (rgb >> 8) & 255, rgb & 255])];
+  const { width, height } = frames[0], size = width * height;
+  const pixels = frames.map(({ data }) => new Uint32Array(data.buffer, data.byteOffset, size)); // each one is 0xAABBGGRR
+  const split = color => [color & 255, (color >> 8) & 255, (color >> 16) & 255];
+  const seen = new Map();
+  for (const frame of pixels) {
+    for (let p = 0, from = 0; p < size; from = p) {
+      while (++p < size && frame[p] === frame[from]);
+      seen.set(frame[from], (seen.get(frame[from]) || 0) + p - from);
+    }
+  }
+  // One palette for the whole loop, or colours would flicker. It holds 255
+  // colours, and entry 0 is see-through. With more colours, those that look
+  // nearly the same share an entry, the most used ones first.
+  const used = [...seen.keys()].filter(color => color >>> 24 > 127).sort((a, b) => seen.get(b) - seen.get(a) || a - b);
+  let palette, index;
+  for (let apart = 0; !palette || palette.length > 256; apart += 2) {
+    palette = [[0, 0, 0]];
+    index = new Map();
+    for (const color of used) {
+      const [r, g, b] = split(color);
+      let best = 0, distance = apart * apart;
+      for (let i = 1; apart && i < palette.length; i++) {
+        const d = (palette[i][0] - r) ** 2 + (palette[i][1] - g) ** 2 + (palette[i][2] - b) ** 2;
+        if (d <= distance) { best = i; distance = d; }
+      }
+      if (!best && palette.push([r, g, b]) > 256) break;
+      index.set(color, best || palette.length - 1);
+    }
+  }
   const encoder = GIFEncoder();
-  indexed.forEach((frame, number) => {
-    const changed = Uint8Array.from(frame, (color, p) => (number && color === indexed[number - 1][p] ? 0 : color));
-    encoder.writeFrame(changed, width, height, { palette: number ? undefined : palette, delay, transparent: true, transparentIndex: 0, dispose: 1, repeat: 0 });
-  });
+  let shown = null;
+  for (const frame of pixels) {
+    const full = new Uint8Array(size);
+    for (let p = 0, from = 0; p < size; from = p) {
+      while (++p < size && frame[p] === frame[from]);
+      full.fill(index.get(frame[from]) || 0, from, p);
+    }
+    const changed = shown ? full.map((color, p) => (color === shown[p] ? 0 : color)) : full;
+    encoder.writeFrame(changed, width, height, { palette: shown ? undefined : palette, delay, transparent: true, transparentIndex: 0, dispose: 1, repeat: 0 });
+    shown = full;
+  }
   encoder.finish();
   return Buffer.from(encoder.bytes());
 }
