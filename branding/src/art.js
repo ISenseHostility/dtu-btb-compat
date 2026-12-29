@@ -196,10 +196,16 @@ const ICON_SCENE = {
   stars: 14, seed: 5,
 };
 
+// Frame p.frame of p.frames for the GIF; the first one is the still icon. The
+// small dragon beats its wings twice as fast.
 function packIcon(p) {
-  const N = p.n || 80;
+  const N = p.n || 80, s = N / 400;
+  const time = (p.frame || 0) / (p.frames || 1);
   const P = new Pix(N, N);
-  scene(P, twoDragons({ ...ICON_SCENE, s: N / 400 }));
+  scene(P, twoDragons({
+    ...ICON_SCENE, s, time,
+    dragon: flying(ICON_SCENE.dragon, time, s), dragon2: flying(ICON_SCENE.dragon2, time, s, 2),
+  }));
   P.frame(0, 0, N, N, '#060e1a', ['#c98a3e']);
   return { pix: P, scale: p.scale || 5 };
 }
