@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/banner.png" alt="DTU x BtB Compat: Draggle-Tail Utils and Beyond the Bond, flying together without a crash" width="100%">
+  <img src="branding/banner.gif" alt="DTU x BtB Compat: Draggle-Tail Utils and Beyond the Bond, flying together without a crash" width="100%">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 Made for the [Dragon's Edge](https://www.curseforge.com/minecraft/modpacks/dragons-edge-riders-of-berk) modpack, but it works in any pack with both mods.
 
 <a name="the-crash"></a>
-<img src="branding/headers/crash.png" alt="The Crash" width="100%">
+<img src="branding/headers/crash.gif" alt="The Crash" width="100%">
 
 Both mods change the same line of FAUNA Engine's flight code: the `isQteActive()` call in `FaunaBase.travelTimed`. Both use a mixin `@Redirect`, and only one `@Redirect` can own a call. The second one fails, and because both mods mark their mixins as required, the game stops:
 
@@ -49,7 +49,7 @@ The two changes do not actually disagree. Both only switch the QTE off in a situ
 | Beyond the Bond | while its own flight QTE runs |
 
 <a name="the-fix"></a>
-<img src="branding/headers/fix.png" alt="The Fix" width="100%">
+<img src="branding/headers/fix.gif" alt="The Fix" width="100%">
 
 1. Before Mixin applies anything, it reads both mods' mixins from their jars and checks that both still `@Redirect` that call.
 2. It removes the `@Redirect` annotation from Beyond the Bond's handler, using [MixinSquared](https://github.com/Bawnorton/MixinSquared). Nothing else in Beyond the Bond changes, including the other two injections in the same mixin class.
@@ -70,7 +70,7 @@ It does nothing, and logs why, when:
 Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracker](https://github.com/ISenseHostility/dtu-btb-compat/issues).
 
 <a name="also-fixed"></a>
-<img src="branding/headers/more.png" alt="What Else It Does" width="100%">
+<img src="branding/headers/more.gif" alt="What Else It Does" width="100%">
 
 | | Before | With this mod |
 |:--|:--|:--|
@@ -108,7 +108,7 @@ Beyond the Bond has no advancements of its own. This advancement trigger lets a 
 `kind`, `rank` and `species` are lists, and any one of the values will do. Leave a condition out to allow anything.
 
 <a name="tested-with"></a>
-<img src="branding/headers/tested.png" alt="Tested With" width="100%">
+<img src="branding/headers/tested.gif" alt="Tested With" width="100%">
 
 - Minecraft 1.21.1, NeoForge 21.1.268
 - Beyond the Bond 0.1.4
@@ -118,7 +118,7 @@ Beyond the Bond has no advancements of its own. This advancement trigger lets a 
 Tested on a dedicated server with these mods alone and in the full Dragon's Edge pack. The mixin output was checked to confirm that `travelTimed` calls Draggle-Tail Utils' redirect and then this mod's check. The Dragon Eye, eggs from chests, all six stat lessons, fetch and bathing were also tried in the game itself.
 
 <a name="other-minecraft-versions"></a>
-<img src="branding/headers/versions.png" alt="Other Minecraft Versions" width="100%">
+<img src="branding/headers/versions.gif" alt="Other Minecraft Versions" width="100%">
 
 Only Minecraft 1.21.1 on NeoForge has the crash.
 
@@ -132,14 +132,14 @@ Only Minecraft 1.21.1 on NeoForge has the crash.
 - **26.x:** neither mod has a 26.x version yet, nor do Book of Dragons and FAUNA Engine. Once both mods are out for it, it is worth checking whether they conflict there.
 
 <a name="installing"></a>
-<img src="branding/headers/install.png" alt="Installing" width="100%">
+<img src="branding/headers/install.gif" alt="Installing" width="100%">
 
 Put the jar in the `mods` folder on the client and the server, next to Beyond the Bond and Draggle-Tail Utils. MixinSquared is included in the jar, so nothing else is needed.
 
 The file name says what it is for: `neoforge-1.21.1` or `forge-1.20.1`.
 
 <a name="building"></a>
-<img src="branding/headers/build.png" alt="Building" width="100%">
+<img src="branding/headers/build.gif" alt="Building" width="100%">
 
 Needs Java 21, and Java 17 for the Forge version.
 
@@ -149,14 +149,14 @@ Needs Java 21, and Java 17 for the Forge version.
 
 The NeoForge jar is written to `build/libs/` and the Forge jar to `forge-1.20.1/build/libs/`. To build only one of them, use `./gradlew :build` or `./gradlew :forge-1.20.1:build`. The first build downloads Minecraft, NeoForge and Forge, which takes a few minutes. Beyond the Bond, Book of Dragons and FAUNA Engine are fetched from CurseForge through [CurseMaven](https://www.cursemaven.com) for compiling only. They are not included in the jar.
 
-The banner, headers, badges, icon and in-game logo are pixel art drawn by the code in `branding/src/`. The badges show the versions in `gradle.properties`, so draw them again after changing `mod_version` there. This needs Node, Playwright, gifenc and pngjs:
+The banner, headers, badges, icon and in-game logo are pixel art drawn by the code in `branding/src/`. The ones that move are GIFs, each next to a PNG of its first frame. The badges show the versions in `gradle.properties`, so draw them again after changing `mod_version` there. This needs Node, Playwright, gifenc and pngjs:
 
 ```bash
 node tools/build_branding.js
 ```
 
 <a name="updating"></a>
-<img src="branding/headers/update.png" alt="When the Mods Update" width="100%">
+<img src="branding/headers/update.gif" alt="When the Mods Update" width="100%">
 
 **Book of Dragons 1.4.3 and FAUNA Engine 1.4 do not work yet.** They removed classes that Beyond the Bond 0.1.4 and Draggle-Tail Utils 2.4.1 build on. Stay on Book of Dragons 1.4.2 and FAUNA Engine 1.3. On NeoForge, this mod refuses the newer ones with a message instead of a crash. When both mods support 1.4.3, take the two `incompatible` entries out of [`neoforge.mods.toml`](src/main/templates/META-INF/neoforge.mods.toml).
 
@@ -169,7 +169,7 @@ When Beyond the Bond or Draggle-Tail Utils updates:
 The mixins behind [What Else It Does](#also-fixed) are in `mixin/bond` and `mixin/lair`, and the Forge version has its own copies in the same folders under `forge-1.20.1/`. One that no longer fits is skipped without an error, so after an update try them in the game: look through a Dragon Eye, set down an egg from a chest, and finish a Prowess lesson.
 
 <a name="licence"></a>
-<img src="branding/headers/credits.png" alt="Licence and Credits" width="100%">
+<img src="branding/headers/credits.gif" alt="Licence and Credits" width="100%">
 
 MIT, see [LICENSE](LICENSE). This covers the code and the art in `branding/`.
 
