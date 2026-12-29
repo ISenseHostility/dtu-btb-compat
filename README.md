@@ -149,7 +149,7 @@ Needs Java 21, and Java 17 for the Forge version.
 
 The NeoForge jar is written to `build/libs/` and the Forge jar to `forge-1.20.1/build/libs/`. To build only one of them, use `./gradlew :build` or `./gradlew :forge-1.20.1:build`. The first build downloads Minecraft, NeoForge and Forge, which takes a few minutes. Beyond the Bond, Book of Dragons and FAUNA Engine are fetched from CurseForge through [CurseMaven](https://www.cursemaven.com) for compiling only. They are not included in the jar.
 
-The banner, headers, badges, icon and in-game logo are pixel art drawn by the code in `branding/src/`. The badges show the versions in `gradle.properties`, so draw them again after changing `mod_version` there. This needs Node and Playwright:
+The banner, headers, badges, icon and in-game logo are pixel art drawn by the code in `branding/src/`. The badges show the versions in `gradle.properties`, so draw them again after changing `mod_version` there. This needs Node, Playwright, gifenc and pngjs:
 
 ```bash
 node tools/build_branding.js
