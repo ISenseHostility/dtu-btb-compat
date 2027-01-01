@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
  * Applies each mixin only when the mod it is for is installed: mixin.bond for Beyond the Bond and
- * mixin.lair for Draggle-Tail Utils. They are optional: if an update changes the code they hook
- * into, they are skipped and the game still starts.
+ * mixin.lair and mixin.loot for Draggle-Tail Utils. They are optional: if an update changes the code
+ * they hook into, they are skipped and the game still starts.
  */
 public final class OptionalMixinPlugin implements IMixinConfigPlugin {
     @Override

@@ -13,7 +13,7 @@ logoFile="logo.png"
 description='''
 Small fixes for Draggle-Tail Utils and Book of Dragons: Beyond the Bond on Minecraft 1.20.1.
 
-The two mods already run together on 1.20.1, so this version has no crash to fix. It keeps the game from freezing while a Dragon Eye looks for a lair, lets dragon eggs from chests hatch in survival, and makes the attack key bite during a Prowess lesson.
+The two mods already run together on 1.20.1, so this version has no crash to fix. It keeps the game from freezing while a Dragon Eye looks for a lair, lets dragon eggs from chests hatch in survival, corrects the Draggle-Tail Utils loot tables that do not load, and makes the attack key bite during a Prowess lesson.
 
 Each part needs only the mod it is about.
 '''

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0
+
+- **Draggle-Tail Utils' chests have their loot.** Some of its loot tables did not load, so the game treated them as empty. They are now corrected while the game loads them:
+  - On NeoForge 1.21.1, 12 tables. They fill the treasure and supply chests in dragon hunter camps, outposts and ships, and the race track rewards. Most were still written for Minecraft 1.20.1.
+  - On Forge 1.20.1, 3 tables: dragon eggs in the best treasure chests, unfertilized eggs in the meat chests, and the extra drops of a Hideous Zippleback.
+- **Dragon eggs in treasure chests.** Draggle-Tail Utils lists eggs that Book of Dragons does not have. With Beyond the Bond installed, its eggs take their place, and they hatch. Without it, there are no eggs.
+
+The unfertilized eggs do not exist in Draggle-Tail Utils 2.4.1, so they are left out and the rest of the chest is filled.
+
+Chances and amounts are the ones Draggle-Tail Utils sets. A table that is already right, such as one a datapack replaces, is not changed. Chests that were already opened stay as they are.
+
+Tested with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3 on NeoForge 21.1.269 and Forge 47.4.32.
+
 ## 1.1.1 for Forge 1.20.1
 
 - **A clear message with Book of Dragons 1.4.3.** Beyond the Bond 0.1.4 and Draggle-Tail Utils 2.4.1 do not work with Book of Dragons 1.4.3 or FAUNA Engine 1.4 yet, but both let you install them, and the game then crashes while loading. With this version, Forge says that this mod only supports Book of Dragons below 1.4.3 and FAUNA Engine below 1.4. Go back to Book of Dragons 1.4.2 and FAUNA Engine 1.3.

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://www.minecraft.net"><img src="branding/badges/minecraft.png" alt="Minecraft 1.21.1" height="50"></a>
   <a href="https://neoforged.net"><img src="branding/badges/neoforge.png" alt="NeoForge 21.1.x" height="50"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.1.1" height="50"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat/files"><img src="branding/badges/version.png" alt="Version 1.2.0" height="50"></a>
   <a href="#installing"><img src="branding/badges/side.png" alt="Install on client and server" height="50"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/draggle-tail-utils-x-beyond-the-bond-compat"><img src="branding/badges/curseforge.png" alt="Get it on CurseForge" height="50"></a>
   <a href="LICENSE"><img src="branding/badges/licence.png" alt="MIT licence" height="50"></a>
@@ -76,9 +76,10 @@ Its log lines are under `DTU x BtB Compat`. Report problems on the [issue tracke
 |:--|:--|:--|
 | **Dragon Eye** | The server stands still while a Dragon Eye looks for a lair: the game loads the whole lair, two million blocks, to learn its size. | Only the size is read from the file. Building a lair in the world is faster too. |
 | **Eggs from chests** | Beyond the Bond's eggs carry a young dragon only if a dragon laid them. One from a loot table never hatches in survival. | It gets a wild dragon's traits when a player sets it down, as it already did in creative mode. |
+| **Draggle-Tail Utils' chests** | Some loot tables do not load, so chests in dragon hunter camps, outposts and ships and the race track rewards are empty. On Forge 1.20.1 only the eggs and a Hideous Zippleback's extra drops are missing. | The tables are corrected while the game loads them. Dragon eggs in them are Beyond the Bond's, if it is installed. |
 | **Prowess lesson** | The lesson counts bites made while riding, but with Book of Dragons 1.4.2 the attack key only breathes fire. | The attack key bites while that lesson runs. |
 
-Each part needs only the mod it is about: the first Draggle-Tail Utils, the others Beyond the Bond. They are separate from the crash fix. If an update changes the code one of them hooks into, it is skipped and the game still starts.
+Each part needs only the mod it is about: the Dragon Eye and the chests Draggle-Tail Utils, the others Beyond the Bond. They are separate from the crash fix. If an update changes the code one of them hooks into, it is skipped and the game still starts.
 
 ### For datapacks: `dtu_btb_compat:dragon_bond`
 
@@ -122,7 +123,7 @@ Tested on a dedicated server with these mods alone and in the full Dragon's Edge
 
 Only Minecraft 1.21.1 on NeoForge has the crash.
 
-- **1.20.1 (Forge):** both mods have 1.20.1 versions, and they already start together there. They still have the three problems in [What Else It Does](#also-fixed), so there is a Forge version of this mod with those three fixes. It has no crash fix, because there is no crash, and it does not have the `dtu_btb_compat:dragon_bond` trigger. It needs nothing else installed. Its code is in [`forge-1.20.1/`](forge-1.20.1).
+- **1.20.1 (Forge):** both mods have 1.20.1 versions, and they already start together there. They still have the problems in [What Else It Does](#also-fixed), so there is a Forge version of this mod with those four fixes. It has no crash fix, because there is no crash, and it does not have the `dtu_btb_compat:dragon_bond` trigger. It needs nothing else installed. Its code is in [`forge-1.20.1/`](forge-1.20.1).
 
   Tested on Forge 47.4.32 with Beyond the Bond 0.1.4, Draggle-Tail Utils 2.4.1, Book of Dragons 1.4.2 and FAUNA Engine 1.3, on a dedicated server and with a client joined to it. A Dragon Eye search that has to load a lair took about 2 seconds before and under half a second with this mod.
 
@@ -166,7 +167,7 @@ When Beyond the Bond or Draggle-Tail Utils updates:
 2. If it reports that the two no longer conflict, the compat mod is not needed any more.
 3. If it reports that Beyond the Bond's redirect is not the one it knows, compare the new `btb$keepFlying` handler (in `RiderMixin`) with `KNOWN_BTB_HANDLER` in [`ConflictCheck.java`](src/main/java/dev/dragonsedge/dtubtbcompat/ConflictCheck.java). Then update the list and the check in [`TravelTimedMixin.java`](src/main/java/dev/dragonsedge/dtubtbcompat/mixin/TravelTimedMixin.java) so they match, bump `mod_version` in `gradle.properties`, and add the version to [`CHANGELOG.md`](CHANGELOG.md).
 
-The mixins behind [What Else It Does](#also-fixed) are in `mixin/bond` and `mixin/lair`, and the Forge version has its own copies in the same folders under `forge-1.20.1/`. One that no longer fits is skipped without an error, so after an update try them in the game: look through a Dragon Eye, set down an egg from a chest, and finish a Prowess lesson.
+The mixins behind [What Else It Does](#also-fixed) are in `mixin/bond`, `mixin/lair` and `mixin/loot`, and the Forge version has its own copies in the same folders under `forge-1.20.1/`. One that no longer fits is skipped without an error, so after an update try them in the game: look through a Dragon Eye, set down an egg from a chest, and finish a Prowess lesson. For the chests, look for `Couldn't parse element` with `draggletailutils` in the log: there should be none.
 
 <a name="licence"></a>
 <img src="branding/headers/credits.gif" alt="Licence and Credits" width="100%">
