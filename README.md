@@ -158,7 +158,7 @@ node tools/build_branding.js
 <a name="updating"></a>
 <img src="branding/headers/update.gif" alt="When the Mods Update" width="100%">
 
-**Book of Dragons 1.4.3 and FAUNA Engine 1.4 do not work yet.** They removed classes that Beyond the Bond 0.1.4 and Draggle-Tail Utils 2.4.1 build on. Stay on Book of Dragons 1.4.2 and FAUNA Engine 1.3. On NeoForge, this mod refuses the newer ones with a message instead of a crash. When both mods support 1.4.3, take the two `incompatible` entries out of [`neoforge.mods.toml`](src/main/templates/META-INF/neoforge.mods.toml).
+**Book of Dragons 1.4.3 and FAUNA Engine 1.4 do not work yet.** They removed classes that Beyond the Bond 0.1.4 and Draggle-Tail Utils 2.4.1 build on. Stay on Book of Dragons 1.4.2 and FAUNA Engine 1.3. This mod refuses the newer ones with a message instead of a crash, on both NeoForge and Forge. When both mods support 1.4.3, take the `bookofdragons` and `faunaengine` entries out of [`neoforge.mods.toml`](src/main/templates/META-INF/neoforge.mods.toml) and [`mods.toml`](forge-1.20.1/src/main/templates/META-INF/mods.toml).
 
 When Beyond the Bond or Draggle-Tail Utils updates:
 
