@@ -14,7 +14,8 @@
     "bond.TrainingSessionMixin",
     "lair.SinglePoolElementMixin",
     "lair.StructureTemplateAccess",
-    "lair.StructureTemplateManagerMixin"
+    "lair.StructureTemplateManagerMixin",
+    "loot.LootFilesMixin"
   ],
   "injectors": {
     "defaultRequire": 0

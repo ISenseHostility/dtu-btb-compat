@@ -17,7 +17,7 @@ Both mods @Redirect the same isQteActive() call in FAUNA Engine's flight code, a
 
 That part does nothing unless both mods are installed and both still redirect that call.
 
-It also keeps the game from freezing while a Dragon Eye looks for a lair, lets dragon eggs from chests hatch in survival, makes the attack key bite during a Prowess lesson, and adds the advancement trigger dtu_btb_compat:dragon_bond for datapacks.
+It also keeps the game from freezing while a Dragon Eye looks for a lair, lets dragon eggs from chests hatch in survival, fills Draggle-Tail Utils' chests whose loot tables do not load, makes the attack key bite during a Prowess lesson, and adds the advancement trigger dtu_btb_compat:dragon_bond for datapacks.
 '''
 
 [[mixins]]

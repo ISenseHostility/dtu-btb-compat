@@ -13,7 +13,7 @@ logoFile="logo.png"
 description='''
 Small fixes for Draggle-Tail Utils and Book of Dragons: Beyond the Bond on Minecraft 1.20.1.
 
-The two mods already run together on 1.20.1, so this version has no crash to fix. It keeps the game from freezing while a Dragon Eye looks for a lair, lets dragon eggs from chests hatch in survival, and makes the attack key bite during a Prowess lesson.
+The two mods already run together on 1.20.1, so this version has no crash to fix. It keeps the game from freezing while a Dragon Eye looks for a lair, lets dragon eggs from chests hatch in survival, corrects the Draggle-Tail Utils loot tables that do not load, and makes the attack key bite during a Prowess lesson.
 
 Each part needs only the mod it is about.
 '''
@@ -29,5 +29,23 @@ side="BOTH"
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+# Beyond the Bond and Draggle-Tail Utils accept any newer Book of Dragons and FAUNA Engine, but Book of
+# Dragons 1.4.3 and FAUNA Engine 1.4 removed the classes both build on, and the game crashes while loading.
+# Forge 1.20.1 has no "incompatible" type, so these are optional dependencies with an upper limit: nothing
+# has to be installed, and a newer version gets a message. Take them out when both mods support 1.4.3.
+[[dependencies.${mod_id}]]
+modId="bookofdragons"
+mandatory=false
+versionRange="(,1.4.3)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="faunaengine"
+mandatory=false
+versionRange="(,1.4)"
 ordering="NONE"
 side="BOTH"
